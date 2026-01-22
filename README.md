@@ -2,6 +2,10 @@
 ゲームを日本語で遊びつつ英語の情報を探したりするための対訳表。  
 JSONのものは[Dadroit JSON Viewer](https://dadroit.com/)などを使って見るのが便利。
 
+## Dragon Age: The Veilguard
+[dragon-age-veilguard.json](https://github.com/ebith/bilingual-tables-for-japanese-gamer/releases/latest/download/dragon-age-veilguard.json)  
+字幕のデータは[wavebend/FrostyToolsuite](https://github.com/wavebend/FrostyToolsuite)のBioware localized String Editorで抽出した。
+
 ## Heroes of Hammerwatch II
 [heroes-of-hammerwatch-2.json](https://github.com/ebith/bilingual-tables-for-japanese-gamer/releases/latest/download/heroes-of-hammerwatch-2.json)  
 日本語は[【Heroes of Hammerwatch II】日本語化mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3414805935)のもの。
