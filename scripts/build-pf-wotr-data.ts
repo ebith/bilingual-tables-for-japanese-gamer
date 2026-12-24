@@ -76,6 +76,20 @@ function localizedStringKey(value: unknown): string | undefined {
   return undefined
 }
 
+function stripOuterQuotes(value: string): string {
+  if (
+    value.length >= 2 &&
+    ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith('「') && value.endsWith('」')))
+  ) {
+    return value.slice(1, -1)
+  }
+  return value
+}
+
+function hasOuterQuotes(value: string): boolean {
+  return stripOuterQuotes(value) !== value
+}
+
 function blueprintNameKeys(blueprint: unknown): string[] {
   if (!isRecord(blueprint) || !isRecord(blueprint.Data)) return []
 
@@ -147,8 +161,16 @@ export async function buildPfWotrData({ enPath, jaPath, blueprintsPath }: PfWotr
         if (!enName || !jaName) continue
         if (markupPattern.test(enName) || markupPattern.test(jaName)) continue
 
-        const pairKey = `${enName}\u0000${jaName}`
-        if (!pairs.has(pairKey)) pairs.set(pairKey, [enName, jaName])
+        const pairKey = `${stripOuterQuotes(enName)}\u0000${stripOuterQuotes(jaName)}`
+        const existing = pairs.get(pairKey)
+        if (
+          existing === undefined ||
+          ((hasOuterQuotes(existing[0]) || hasOuterQuotes(existing[1])) &&
+            !hasOuterQuotes(enName) &&
+            !hasOuterQuotes(jaName))
+        ) {
+          pairs.set(pairKey, [enName, jaName])
+        }
       }
     }
   } finally {

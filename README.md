@@ -9,7 +9,7 @@
 - Dragon Age: Inquisition
 - Dragon Age: The Veilguard
 - Pathfinder: Kingmaker
-- Pathfinder: Wrath of the Righteous
+- Pathfinder: Wrath of the Righteous ([Eniwder/pathfinder_Japanese_translation](https://github.com/Eniwder/pathfinder_Japanese_translation))
 
 ## データ出典
 
@@ -17,7 +17,7 @@
 - Dragon Age: Inquisition: Frosty EditorのBioware localized String Editorで抽出
 - Dragon Age: The Veilguard: FrostyToolsuiteのBioware localized String Editorで抽出
 - Pathfinder: Kingmaker: [ebith/pathfinderKingmakerBilingualTable](https://github.com/ebith/pathfinderKingmakerBilingualTable)参照
-- Pathfinder: Wrath of the Righteous: [scripts/build-pf-wotr-data.ts](scripts/build-pf-wotr-data.ts)でゲームデータから抽出
+- Pathfinder: Wrath of the Righteous: [scripts/build-pf-wotr-data.ts](scripts/build-pf-wotr-data.ts)でゲームファイルから抽出
 
 ## 開発者向け
 

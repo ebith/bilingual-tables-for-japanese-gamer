@@ -13,6 +13,9 @@ const enStrings: Record<string, string> = {
   'ability-name': 'Fireball',
   'shared-name': 'Dragon',
   'unit-name': 'Knight',
+  'quoted-companion': '"Arueshalae"',
+  'plain-companion': 'Arueshalae',
+  'quoted-only-title': '"Shield of the Dawn"',
   'enchant-name': 'Flaming',
   'prefix-name': 'Frost',
   'weapon-type-name': 'Longbow',
@@ -45,6 +48,9 @@ const jaStrings: Record<string, string> = {
   'ability-name': 'ファイアーボール',
   'shared-name': 'ドラゴン',
   'unit-name': '騎士',
+  'quoted-companion': '「アルーシャレイ」',
+  'plain-companion': 'アルーシャレイ',
+  'quoted-only-title': '「夜明けの盾」',
   'enchant-name': 'フレイミング',
   'prefix-name': 'フロスト',
   'weapon-type-name': 'ロングボウ',
@@ -73,6 +79,8 @@ const jaStrings: Record<string, string> = {
 }
 
 const expectedEntries: [string, string][] = [
+  ['"Shield of the Dawn"', '「夜明けの盾」'],
+  ['Arueshalae', 'アルーシャレイ'],
   ['Bastard Sword', 'バスタードソード'],
   ['Composite Longbow', 'コンポジット・ロングボウ'],
   ['Day of the City', '街の記念日'],
@@ -132,6 +140,15 @@ async function writeFixture() {
         Components: [{ PregenName: { m_Key: 'pregen-name' } }],
         OnShow: { Actions: [{ NewName: { m_Key: 'action-name' } }] },
       },
+    },
+    'Units/CompanionQuoted.jbp': {
+      Data: { $type: 'x, BlueprintUnit', LocalizedName: { stringkey: 'quoted-companion' } },
+    },
+    'Units/CompanionPlain.jbp': {
+      Data: { $type: 'x, BlueprintUnit', LocalizedName: { stringkey: 'plain-companion' } },
+    },
+    'Items/QuotedOnly.jbp': {
+      Data: { $type: 'x, BlueprintItem', m_DisplayNameText: { m_Key: 'quoted-only-title' } },
     },
     'Units/Types/Undead.jbp': {
       Data: { $type: 'x, BlueprintUnitType', Name: { m_Key: 'unit-type-name' }, Description: { m_Key: 'descriptor' } },
