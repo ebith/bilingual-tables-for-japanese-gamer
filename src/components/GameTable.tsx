@@ -1,4 +1,4 @@
-import { useDeferredValue, useId, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { PAGE_SIZE, buildSearchUrl, createSearchIndex, filterEntries, getPageCount, getPageSlice } from '../lib/search'
 import type { GameData, SearchLink } from '../lib/schema'
 import { Pagination } from './Pagination'
@@ -36,6 +36,18 @@ export function GameTable({ game }: GameTableProps) {
   const pageCount = getPageCount(filteredEntries.length)
   const pageEntries = getPageSlice(filteredEntries, page)
   const resultId = useId()
+  const inputRef = useRef<HTMLInputElement>(null)
+  const lastPage = useRef(page)
+
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    if (lastPage.current === page) return
+    lastPage.current = page
+    window.scrollTo({ top: 0, left: 0 })
+  }, [page])
 
   const resultText =
     filteredEntries.length === searchIndex.length
@@ -47,6 +59,7 @@ export function GameTable({ game }: GameTableProps) {
       <search className="search-area">
         <div className="search-field">
           <input
+            ref={inputRef}
             type="search"
             aria-label="検索"
             value={query}

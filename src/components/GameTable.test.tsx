@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { GameData } from '../lib/schema'
 import { GameTable } from './GameTable'
 
@@ -17,6 +17,12 @@ const game: GameData = {
 }
 
 describe('GameTable', () => {
+  it('focuses the search field when opened', () => {
+    render(<GameTable game={game} />)
+
+    expect(screen.getByRole('searchbox', { name: '検索' })).toHaveFocus()
+  })
+
   it('shows 20 entries per page and moves between pages', async () => {
     const user = userEvent.setup()
     render(<GameTable game={game} />)
@@ -30,6 +36,16 @@ describe('GameTable', () => {
 
     expect(screen.getByText('Entry 20')).toBeInTheDocument()
     expect(screen.getByText('2 / 2')).toBeInTheDocument()
+  })
+
+  it('scrolls to the top when the page changes', async () => {
+    const user = userEvent.setup()
+    const scrollTo = vi.spyOn(window, 'scrollTo')
+    render(<GameTable game={game} />)
+
+    await user.click(screen.getByRole('button', { name: '次へ' }))
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0 })
   })
 
   it('filters both columns and resets to the first page', async () => {
