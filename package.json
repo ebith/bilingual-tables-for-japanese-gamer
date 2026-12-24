@@ -9,6 +9,7 @@
     "build": "pnpm data:build && tsc --noEmit && vite build",
     "preview": "vite preview",
     "data:build": "tsx scripts/build-data.ts",
+    "data:pf-wotr": "tsx scripts/build-pf-wotr-data.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",

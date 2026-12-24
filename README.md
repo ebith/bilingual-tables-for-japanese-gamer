@@ -9,7 +9,7 @@
 - Dragon Age: Inquisition
 - Dragon Age: The Veilguard
 - Pathfinder: Kingmaker
-
+- Pathfinder: Wrath of the Righteous
 
 ## データ出典
 
@@ -17,6 +17,7 @@
 - Dragon Age: Inquisition: Frosty EditorのBioware localized String Editorで抽出
 - Dragon Age: The Veilguard: FrostyToolsuiteのBioware localized String Editorで抽出
 - Pathfinder: Kingmaker: [ebith/pathfinderKingmakerBilingualTable](https://github.com/ebith/pathfinderKingmakerBilingualTable)参照
+- Pathfinder: Wrath of the Righteous: [scripts/build-pf-wotr-data.ts](scripts/build-pf-wotr-data.ts)でゲームデータから抽出
 
 ## 開発者向け
 
@@ -42,7 +43,6 @@ pnpm format:check
 1. `data/<game-id>.json` を追加します。  
 2. `pnpm build` で検証し、配信用データを生成します。  
 3. コミットしてプッシュします。  
-
 
 データは次の形式です。  
 
