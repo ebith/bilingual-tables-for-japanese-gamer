@@ -8,13 +8,15 @@
 - Baldur's Gate 3
 - Dragon Age: Inquisition
 - Dragon Age: The Veilguard
+- Pathfinder: Kingmaker
 
 
 ## データ出典
 
-- Baldur's Gate 3: [ebith/baldurs-gate-3-bilingual-table: Searchable bilingual table for Baldur's Gate 3](https://github.com/ebith/baldurs-gate-3-bilingual-table)参照
+- Baldur's Gate 3: [ebith/baldurs-gate-3-bilingual-table](https://github.com/ebith/baldurs-gate-3-bilingual-table)参照
 - Dragon Age: Inquisition: Frosty EditorのBioware localized String Editorで抽出
 - Dragon Age: The Veilguard: FrostyToolsuiteのBioware localized String Editorで抽出
+- Pathfinder: Kingmaker: [ebith/pathfinderKingmakerBilingualTable](https://github.com/ebith/pathfinderKingmakerBilingualTable)参照
 
 ## 開発者向け
 
