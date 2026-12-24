@@ -1,7 +1,44 @@
 {
+  "name": "bilingual-tables-for-japanese-gamer",
+  "private": true,
+  "version": "0.1.0",
   "type": "module",
+  "packageManager": "pnpm@12.28.0",
+  "scripts": {
+    "dev": "pnpm data:build && vite",
+    "build": "pnpm data:build && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data:build": "tsx scripts/build-data.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "deploy": "wrangler deploy",
+    "cf:dev": "wrangler dev"
+  },
   "dependencies": {
-    "fast-xml-parser": "^4.5.1",
-    "jsonrepair": "^3.11.2"
+    "@primer/primitives": "^11.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

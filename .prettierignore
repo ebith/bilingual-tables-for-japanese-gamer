@@ -1,0 +1,8 @@
+dist
+node_modules
+README.md
+public/data
+data
+pnpm-lock.yaml
+.dev
+.cache

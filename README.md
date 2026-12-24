@@ -1,25 +1,71 @@
-# Bilingual tables for Japanese gamer
-ゲームを日本語で遊びつつ英語の情報を探したりするための対訳表。  
-JSONのものは[Dadroit JSON Viewer](https://dadroit.com/)などを使って見るのが便利。
+# 対訳表
 
-## Dragon Age: The Veilguard
-[dragon-age-veilguard.json](https://github.com/ebith/bilingual-tables-for-japanese-gamer/releases/latest/download/dragon-age-veilguard.json)  
-字幕のデータは[wavebend/FrostyToolsuite](https://github.com/wavebend/FrostyToolsuite)のBioware localized String Editorで抽出した。
+ゲームを日本語で遊びながら英語の攻略情報を調べるための英日対訳表です。  
+英語・日本語のどちらでも検索できます。  
 
-## Heroes of Hammerwatch II
-[heroes-of-hammerwatch-2.json](https://github.com/ebith/bilingual-tables-for-japanese-gamer/releases/latest/download/heroes-of-hammerwatch-2.json)  
-日本語は[【Heroes of Hammerwatch II】日本語化mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3414805935)のもの。
+## 収録データ
 
-## Dragon Age: Inquisition
-[dragon-age-inquisition.json](https://github.com/ebith/bilingual-tables-for-japanese-gamer/releases/latest/download/dragon-age-inquisition.json)  
-字幕のデータは[Frosty Editor](https://github.com/CadeEvs/FrostyToolsuite)のBioware localized String Editorで出力した。
+- Baldur's Gate 3
+- Dragon Age: Inquisition
+- Dragon Age: The Veilguard
 
-## Pathfinder: Wrath of The Righteous
-[pathfinder-wotr.json](https://github.com/ebith/bilingual-tables-for-japanese-gamer/releases/latest/download/pathfinder-wotr.json)  
-日本語は[Pathfinder: Wrath of the Righteous 日本語化（翻訳ファイルの修正版） | Pathfinder Wrath of the Righteous 日本語化・攻略情報サイト](https://pathfinderwrath77.blog.fc2.com/blog-entry-1.html)のもの。  
 
-## Baldur's Gate 3
-[バルダーズ・ゲート3 対訳表](https://bg3bt.pages.dev/)  
+## データ出典
 
-## Pathfinder: Kingmaker
-[パスファインダー：キングメーカー 対訳表](https://pfkbt.pages.dev/)  
+- Baldur's Gate 3: [ebith/baldurs-gate-3-bilingual-table: Searchable bilingual table for Baldur's Gate 3](https://github.com/ebith/baldurs-gate-3-bilingual-table)参照
+- Dragon Age: Inquisition: Frosty EditorのBioware localized String Editorで抽出
+- Dragon Age: The Veilguard: FrostyToolsuiteのBioware localized String Editorで抽出
+
+## 開発者向け
+
+### セットアップ
+
+```sh
+pnpm install
+pnpm dev
+```
+
+### コマンド
+
+```sh
+pnpm build
+pnpm test
+pnpm lint
+pnpm typecheck
+pnpm format:check
+```
+
+### データの追加
+
+1. `data/<game-id>.json` を追加します。  
+2. `pnpm build` で検証し、配信用データを生成します。  
+3. コミットしてプッシュします。  
+
+
+データは次の形式です。  
+
+```json
+{
+  "schemaVersion": 1,
+  "title": "Baldur's Gate 3",
+  "search": {
+    "en": {
+      "name": "BG3 Wiki",
+      "url": "https://bg3.wiki/w/index.php?go=Go&search={query}"
+    }
+  },
+  "updateNote": "2026-03-26 Hotfix #36",
+  "entries": [["Fire Amber", "ファイアー・アンバー"]]
+}
+```
+
+- `schemaVersion`、`title`、`entries` は必須です。  
+- `title` は英語のゲーム名で、表示と検索の両方に使います。  
+- `subtitle` は任意で、ゲーム一覧とブラウザタブのタイトルに表示されます。  
+- `search` は任意で、`en` / `ja` ごとに検索URLを設定できます。  
+  URLには `{query}` が必須で、`{game}` も使えます。  
+  `{game}` には `title` が入ります。  
+- `updateNote` は任意で、フッターの左側に表示されます。  
+- `entries` は `["英語", "日本語"]` の配列で、空文字も許可します。  
+
+同じゲームの対訳表を複数収録する場合は、ファイル名を分けて `subtitle` で区別します。  

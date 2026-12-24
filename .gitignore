@@ -54,6 +54,15 @@ web_modules/
 # Optional npm cache directory
 .npm
 
+# Local development files
+.dev/
+.cache/
+.yomiyasu/
+.wrangler/
+
+# Generated data assets
+public/data/
+
 # Optional eslint cache
 .eslintcache
 

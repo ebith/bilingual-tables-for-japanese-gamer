@@ -1,0 +1,296 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bgColor-default);
+  color: var(--fgColor-default);
+  font: var(--text-body-shorthand-medium);
+}
+
+h1,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1 {
+  font: var(--text-title-shorthand-large);
+}
+
+a {
+  color: var(--fgColor-accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  border-bottom: var(--borderWidth-default) solid var(--borderColor-default);
+  background-color: var(--bgColor-default);
+}
+
+.app-header-inner {
+  width: 100%;
+  max-width: var(--breakpoint-large);
+  margin-inline: auto;
+  padding-block: var(--stack-padding-condensed);
+  padding-inline: var(--stack-padding-normal);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--stack-gap-condensed);
+}
+
+.app-brand {
+  color: var(--fgColor-default);
+  font: var(--text-title-shorthand-medium);
+  text-decoration: none;
+}
+
+.app-subtitle {
+  font: var(--text-body-shorthand-small);
+}
+
+.page {
+  width: 100%;
+  max-width: var(--breakpoint-large);
+  margin-inline: auto;
+  padding-block: var(--stack-padding-normal);
+  padding-inline: var(--stack-padding-normal);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap-normal);
+}
+
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap-normal);
+}
+
+.back-link {
+  font: var(--text-body-shorthand-small);
+}
+
+.game-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap-condensed);
+}
+
+.game-list a {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-height: var(--control-medium-size);
+  padding-block: var(--control-medium-paddingBlock);
+  padding-inline: var(--control-medium-paddingInline-normal);
+  border: var(--borderWidth-default) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+  color: var(--fgColor-default);
+  font: var(--text-body-shorthand-medium);
+  text-decoration: none;
+}
+
+.game-title {
+  min-width: 0;
+}
+
+.game-subtitle {
+  font: var(--text-body-shorthand-small);
+  white-space: pre;
+}
+
+.game-list a:hover {
+  background-color: var(--bgColor-muted);
+}
+
+.game-list a:active {
+  background-color: var(--bgColor-neutral-muted);
+}
+
+.search-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--stack-gap-condensed);
+}
+
+.search-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+input[type='search'] {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-medium-size);
+  padding-block: var(--control-medium-paddingBlock);
+  padding-inline: var(--control-medium-paddingInline-normal);
+  border: var(--borderWidth-default) solid var(--control-borderColor-rest);
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--control-bgColor-rest);
+  color: var(--control-fgColor-rest);
+  font: var(--text-body-shorthand-medium);
+}
+
+input[type='search']::placeholder {
+  color: var(--control-fgColor-placeholder);
+  opacity: 1;
+}
+
+input[type='search']:focus-visible {
+  border-color: var(--control-borderColor-emphasis);
+}
+
+.result-count {
+  margin-inline-start: auto;
+  font: var(--text-body-shorthand-small);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: var(--borderWidth-default) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+}
+
+.game-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.game-table th,
+.game-table td {
+  width: 50%;
+  padding-block: var(--stack-padding-condensed);
+  padding-inline: var(--stack-padding-normal);
+  border-bottom: var(--borderWidth-default) solid var(--borderColor-muted);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.game-table thead th {
+  background-color: var(--bgColor-muted);
+  color: var(--fgColor-default);
+  font: var(--text-body-shorthand-small);
+}
+
+.game-table tbody td {
+  font: var(--text-body-shorthand-medium);
+}
+
+.game-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.game-table tbody tr:hover {
+  background-color: var(--bgColor-muted);
+}
+
+.game-table a {
+  color: var(--fgColor-accent);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stack-gap-condensed);
+}
+
+.pagination button {
+  min-height: var(--control-medium-size);
+  padding-block: var(--control-medium-paddingBlock);
+  padding-inline: var(--control-medium-paddingInline-normal);
+  border: var(--borderWidth-default) solid var(--control-borderColor-rest);
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--control-bgColor-rest);
+  color: var(--control-fgColor-rest);
+  font: var(--text-body-shorthand-small);
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: var(--control-bgColor-hover);
+}
+
+.pagination button:active:not(:disabled) {
+  background-color: var(--control-bgColor-active);
+}
+
+.pagination button:disabled {
+  background-color: var(--control-bgColor-disabled);
+  border-color: var(--control-borderColor-disabled);
+  color: var(--control-fgColor-disabled);
+  cursor: not-allowed;
+}
+
+.pagination-status {
+  font: var(--text-body-shorthand-small);
+}
+
+.empty-state,
+.status-message {
+  display: block;
+  font: var(--text-body-shorthand-medium);
+}
+
+.app-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--stack-gap-condensed);
+  padding-block: var(--stack-padding-condensed);
+  border-top: var(--borderWidth-default) solid var(--borderColor-default);
+  font: var(--text-body-shorthand-small);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: var(--space-xxs);
+  height: var(--space-xxs);
+  padding: 0;
+  margin: calc(var(--space-xxs) * -1);
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
