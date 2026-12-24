@@ -1,4 +1,4 @@
-# 対訳表
+# [対訳表 | Bilingual Tables for Japanese Gamer](https://bilingual-tables.pages.dev/)
 
 ゲームを日本語で遊びながら英語の攻略情報を調べるための英日対訳表です。  
 英語・日本語のどちらでも検索できます。  
@@ -50,23 +50,15 @@ pnpm format:check
 {
   "schemaVersion": 1,
   "title": "Baldur's Gate 3",
-  "search": {
-    "en": {
-      "name": "BG3 Wiki",
-      "url": "https://bg3.wiki/w/index.php?go=Go&search={query}"
-    }
-  },
+  "searchUrl": "https://bg3.wiki/w/index.php?go=Go&search={query}",
   "updateNote": "2026-03-26 Hotfix #36",
   "entries": [["Fire Amber", "ファイアー・アンバー"]]
 }
 ```
 
 - `schemaVersion`、`title`、`entries` は必須です。  
-- `title` は英語のゲーム名で、表示と検索の両方に使います。  
 - `subtitle` は任意で、ゲーム一覧とブラウザタブのタイトルに表示されます。  
-- `search` は任意で、`en` / `ja` ごとに検索URLを設定できます。  
-  URLには `{query}` が必須で、`{game}` も使えます。  
-  `{game}` には `title` が入ります。  
+- `searchUrl` は任意で、検索URLを設定できます。URLには `{query}` が必須で、`{title}` も使えます。  
 - `updateNote` は任意で、フッターの左側に表示されます。  
 - `entries` は `["英語", "日本語"]` の配列で、空文字も許可します。  
 

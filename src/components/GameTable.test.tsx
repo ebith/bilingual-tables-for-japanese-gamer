@@ -7,12 +7,7 @@ import { GameTable } from './GameTable'
 const game: GameData = {
   schemaVersion: 1,
   title: 'Test Game',
-  search: {
-    en: {
-      name: 'Test Wiki',
-      url: 'https://example.com/?q={game}%20{query}',
-    },
-  },
+  searchUrl: 'https://example.com/?q={title}%20{query}',
   entries: Array.from({ length: 25 }, (_, index) => [`Entry ${index}`, `項目 ${index}`]),
 }
 
@@ -20,7 +15,7 @@ describe('GameTable', () => {
   it('focuses the search field when opened', () => {
     render(<GameTable game={game} />)
 
-    expect(screen.getByRole('searchbox', { name: '検索' })).toHaveFocus()
+    expect(screen.getByRole('searchbox')).toHaveFocus()
   })
 
   it('shows 20 entries per page and moves between pages', async () => {
@@ -53,7 +48,7 @@ describe('GameTable', () => {
     render(<GameTable game={game} />)
 
     await user.click(screen.getByRole('button', { name: '次へ' }))
-    await user.type(screen.getByRole('searchbox', { name: '検索' }), 'Entry 24')
+    await user.type(screen.getByRole('searchbox'), 'Entry 24')
 
     await waitFor(() => {
       expect(screen.getByText('Entry 24')).toBeInTheDocument()
@@ -66,7 +61,7 @@ describe('GameTable', () => {
   it('links the configured column to a search URL', () => {
     render(<GameTable game={game} />)
 
-    const link = screen.getByRole('link', { name: 'Test Wikiで「Entry 0」を検索' })
+    const link = screen.getByRole('link', { name: 'Entry 0' })
     expect(link).toHaveAttribute('href', 'https://example.com/?q=Test%20Game%20Entry%200')
     expect(link).toHaveAttribute('target', '_blank')
     expect(screen.queryByRole('link', { name: '項目 0' })).not.toBeInTheDocument()
@@ -76,24 +71,20 @@ describe('GameTable', () => {
     const gameWithEmptyCells: GameData = {
       schemaVersion: 1,
       title: 'Test Game',
-      search: {
-        en: { name: 'Test Wiki', url: 'https://example.com/?q={query}' },
-        ja: { name: 'Test Wiki', url: 'https://example.com/?q={query}' },
-      },
+      searchUrl: 'https://example.com/?q={query}',
       entries: [['', '日本語']],
     }
 
     render(<GameTable game={gameWithEmptyCells} />)
 
-    expect(screen.getAllByRole('link')).toHaveLength(1)
-    expect(screen.getByRole('link', { name: 'Test Wikiで「日本語」を検索' })).toBeInTheDocument()
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
   it('shows an empty state when nothing matches', async () => {
     const user = userEvent.setup()
     render(<GameTable game={game} />)
 
-    await user.type(screen.getByRole('searchbox', { name: '検索' }), 'not found')
+    await user.type(screen.getByRole('searchbox'), 'not found')
 
     await waitFor(() => {
       expect(screen.getByText('該当する対訳がありません。')).toBeInTheDocument()

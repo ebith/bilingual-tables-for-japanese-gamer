@@ -164,12 +164,7 @@ export async function buildPfWotrData({ enPath, jaPath, blueprintsPath }: PfWotr
       schemaVersion: 1,
       title: 'Pathfinder: Wrath of the Righteous',
       subtitle: 'Eniwder/pathfinder_Japanese_translation',
-      search: {
-        en: {
-          name: 'Pathfinder: Kingmaker Wiki',
-          url: 'https://pathfinderkingmaker.fandom.com/wiki/Special:Search?query={query}',
-        },
-      },
+      searchUrl: 'https://pathfinderkingmaker.fandom.com/wiki/Special:Search?query={query}',
       updateNote: '2026-12-25',
       entries,
     },

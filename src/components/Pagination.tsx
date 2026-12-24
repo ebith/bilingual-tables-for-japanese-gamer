@@ -6,7 +6,7 @@ type PaginationProps = {
 
 export function Pagination({ page, pageCount, onPageChange }: PaginationProps) {
   return (
-    <nav className="pagination" aria-label="ページ送り">
+    <nav className="pagination">
       <button type="button" onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
         前へ
       </button>

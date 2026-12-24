@@ -5,10 +5,7 @@ const validGame = {
   schemaVersion: 1,
   title: 'テストゲーム',
   subtitle: '有志翻訳A',
-  search: {
-    en: { name: 'Test Wiki', url: 'https://example.com/search?q={game}%20{query}' },
-    ja: { url: 'https://example.com/ja?q={query}' },
-  },
+  searchUrl: 'https://example.com/search?q={title}%20{query}',
   updateNote: '2026-01-01',
   entries: [
     ['Sword', '剣'],
@@ -33,7 +30,7 @@ describe('parseGameData', () => {
       },
       'test',
     )
-    expect(game.search).toBeUndefined()
+    expect(game.searchUrl).toBeUndefined()
     expect(game.updateNote).toBeUndefined()
     expect(game.subtitle).toBeUndefined()
   })
@@ -55,11 +52,23 @@ describe('parseGameData', () => {
       parseGameData(
         {
           ...validGame,
-          search: { en: { url: 'https://example.com/search' } },
+          searchUrl: 'https://example.com/search',
         },
         'test-game',
       ),
     ).toThrow('{query}')
+  })
+
+  it('rejects the old search object form', () => {
+    expect(() =>
+      parseGameData(
+        {
+          ...validGame,
+          search: { url: 'https://example.com/search?q={query}' },
+        },
+        'test-game',
+      ),
+    ).toThrow('unknown top-level key: search')
   })
 
   it('rejects malformed entries', () => {

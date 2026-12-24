@@ -35,6 +35,6 @@ export function getPageSlice<T>(items: T[], page: number): T[] {
   return items.slice(start, start + PAGE_SIZE)
 }
 
-export function buildSearchUrl(template: string, query: string, gameName: string): string {
-  return template.replaceAll('{game}', encodeURIComponent(gameName)).replaceAll('{query}', encodeURIComponent(query))
+export function buildSearchUrl(template: string, query: string, title: string): string {
+  return template.replaceAll('{title}', encodeURIComponent(title)).replaceAll('{query}', encodeURIComponent(query))
 }

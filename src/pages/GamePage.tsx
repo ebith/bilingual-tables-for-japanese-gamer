@@ -36,7 +36,7 @@ export function GamePage() {
   return (
     <div className="page">
       <div className="page-content">
-        {state.status === 'loading' && <output className="status-message">読み込み中…</output>}
+        {state.status === 'loading' && <p className="status-message">読み込み中…</p>}
 
         {state.status === 'not-found' && (
           <>

@@ -62,10 +62,10 @@ describe('App routes', () => {
     const user = userEvent.setup()
     renderAt('/')
 
-    const gameLink = await screen.findByRole('link', { name: 'Test Game (Fan Translation A)' })
+    const gameLink = await screen.findByRole('link', { name: /Test Game/ })
     await user.click(gameLink)
 
-    expect(await screen.findByRole('searchbox', { name: '検索' })).toBeInTheDocument()
+    expect(await screen.findByRole('searchbox')).toBeInTheDocument()
     expect(screen.getByText('2026-01-01')).toBeInTheDocument()
     expect(document.title).toBe('Test Game (Fan Translation A) 対訳表')
   })
@@ -92,7 +92,7 @@ describe('App routes', () => {
     )
     renderAt('/')
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('ゲーム一覧を読み込めませんでした。')
+    expect(await screen.findByText('ゲーム一覧を読み込めませんでした。')).toBeInTheDocument()
   })
 
   it('shows an error when the game data cannot be loaded', async () => {

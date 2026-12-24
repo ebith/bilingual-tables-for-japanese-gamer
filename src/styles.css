@@ -268,7 +268,6 @@ input[type='search']:focus-visible {
 
 .empty-state,
 .status-message {
-  display: block;
   font: var(--text-body-shorthand-medium);
 }
 
@@ -281,16 +280,4 @@ input[type='search']:focus-visible {
   padding-block: var(--stack-padding-condensed);
   border-top: var(--borderWidth-default) solid var(--borderColor-default);
   font: var(--text-body-shorthand-small);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: var(--space-xxs);
-  height: var(--space-xxs);
-  padding: 0;
-  margin: calc(var(--space-xxs) * -1);
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
 }

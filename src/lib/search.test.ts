@@ -40,8 +40,8 @@ describe('pagination helpers', () => {
 })
 
 describe('buildSearchUrl', () => {
-  it('encodes the game name and query separately', () => {
-    expect(buildSearchUrl('https://example.com/?q={game}%20{query}', 'Fire & Amber', 'Test Game')).toBe(
+  it('encodes the title and query separately', () => {
+    expect(buildSearchUrl('https://example.com/?q={title}%20{query}', 'Fire & Amber', 'Test Game')).toBe(
       'https://example.com/?q=Test%20Game%20Fire%20%26%20Amber',
     )
   })

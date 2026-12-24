@@ -1,6 +1,6 @@
-import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { PAGE_SIZE, buildSearchUrl, createSearchIndex, filterEntries, getPageCount, getPageSlice } from '../lib/search'
-import type { GameData, SearchLink } from '../lib/schema'
+import type { GameData } from '../lib/schema'
 import { Pagination } from './Pagination'
 
 type GameTableProps = {
@@ -9,19 +9,18 @@ type GameTableProps = {
 
 type CellProps = {
   text: string
-  search?: SearchLink
-  gameTitle: string
+  searchUrl?: string
+  title: string
 }
 
-function Cell({ text, search, gameTitle }: CellProps) {
+function Cell({ text, searchUrl, title }: CellProps) {
   if (text === '') return null
-  if (search === undefined) return text
+  if (searchUrl === undefined) return text
 
-  const href = buildSearchUrl(search.url, text, gameTitle)
-  const label = search.name === undefined ? `「${text}」を検索` : `${search.name}で「${text}」を検索`
+  const href = buildSearchUrl(searchUrl, text, title)
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+    <a href={href} target="_blank" rel="noopener noreferrer">
       {text}
     </a>
   )
@@ -35,7 +34,6 @@ export function GameTable({ game }: GameTableProps) {
   const filteredEntries = useMemo(() => filterEntries(searchIndex, deferredQuery), [searchIndex, deferredQuery])
   const pageCount = getPageCount(filteredEntries.length)
   const pageEntries = getPageSlice(filteredEntries, page)
-  const resultId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const lastPage = useRef(page)
 
@@ -61,7 +59,6 @@ export function GameTable({ game }: GameTableProps) {
           <input
             ref={inputRef}
             type="search"
-            aria-label="検索"
             value={query}
             onChange={(event) => {
               setQuery(event.target.value)
@@ -70,21 +67,17 @@ export function GameTable({ game }: GameTableProps) {
             placeholder="英語・日本語で検索"
             autoComplete="off"
             spellCheck={false}
-            aria-describedby={resultId}
           />
         </div>
-        <p className="result-count" id={resultId} aria-live="polite">
-          {resultText}
-        </p>
+        <p className="result-count">{resultText}</p>
       </search>
 
       {filteredEntries.length === 0 ? (
-        <output className="empty-state">該当する対訳がありません。</output>
+        <p className="empty-state">該当する対訳がありません。</p>
       ) : (
         <>
           <div className="table-scroll">
             <table className="game-table">
-              <caption className="visually-hidden">{game.title}の対訳表</caption>
               <thead>
                 <tr>
                   <th scope="col">英語</th>
@@ -95,10 +88,10 @@ export function GameTable({ game }: GameTableProps) {
                 {pageEntries.map((entry, index) => (
                   <tr key={`${(page - 1) * PAGE_SIZE + index}-${entry.en}`}>
                     <td lang="en">
-                      <Cell text={entry.en} search={game.search?.en} gameTitle={game.title} />
+                      <Cell text={entry.en} searchUrl={game.searchUrl} title={game.title} />
                     </td>
                     <td lang="ja">
-                      <Cell text={entry.ja} search={game.search?.ja} gameTitle={game.title} />
+                      <Cell text={entry.ja} title={game.title} />
                     </td>
                   </tr>
                 ))}
