@@ -14,9 +14,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "deploy": "wrangler deploy",
-    "cf:dev": "wrangler dev"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@primer/primitives": "^11.10.1",
@@ -38,7 +36,6 @@
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.177.0"
+    "vitest": "^5.1.2"
   }
 }
