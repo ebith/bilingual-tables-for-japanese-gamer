@@ -5,7 +5,7 @@ import { parseGameData, type GameData, type GameEntry } from '../src/lib/schema'
 import { openZip } from './zip'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const gameId = 'pathfinder-wrath-of-the-righteous'
+const gameId = 'pathfinder-wrath-of-the-righteous-eniwder'
 
 const installDirectory = String.raw`C:\Program Files (x86)\Steam\steamapps\common\Pathfinder Second Adventure`
 const localizationDirectory = String.raw`${installDirectory}\Wrath_Data\StreamingAssets\Localization`

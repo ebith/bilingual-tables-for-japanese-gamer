@@ -268,7 +268,7 @@ describe('parseCliArguments', () => {
       jaPath:
         'C:\\Program Files (x86)\\Steam\\steamapps\\common\\Pathfinder Second Adventure\\Wrath_Data\\StreamingAssets\\Localization\\enGB.json',
       blueprintsPath: 'C:\\Program Files (x86)\\Steam\\steamapps\\common\\Pathfinder Second Adventure\\blueprints.zip',
-      outputPath: path.join(projectRoot, 'data', 'pathfinder-wrath-of-the-righteous.json'),
+      outputPath: path.join(projectRoot, 'data', 'pathfinder-wrath-of-the-righteous-eniwder.json'),
     })
   })
 
