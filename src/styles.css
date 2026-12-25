@@ -11,6 +11,10 @@ body {
   min-height: 100%;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   background-color: var(--bgColor-default);
@@ -144,14 +148,13 @@ input:focus-visible {
 }
 
 .search-area {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem;
   align-items: center;
   gap: var(--stack-gap-condensed);
 }
 
 .search-field {
-  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -178,7 +181,9 @@ input[type='search']:focus-visible {
 }
 
 .result-count {
-  margin-inline-start: auto;
+  justify-self: end;
+  text-align: end;
+  white-space: nowrap;
   font: var(--text-body-shorthand-small);
 }
 
