@@ -21,23 +21,6 @@
 
 ## 開発者向け
 
-### セットアップ
-
-```sh
-pnpm install
-pnpm dev
-```
-
-### コマンド
-
-```sh
-pnpm build
-pnpm test
-pnpm lint
-pnpm typecheck
-pnpm format:check
-```
-
 ### データの追加
 
 1. `data/<game-id>.json` を追加します。  
